@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f5f5f7;
+  --border: #e5e5e7;
+  --text: #1d1d1f;
+  --text-secondary: #86868b;
+  --bar-bg: #e5e5e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e;
+    --bg-secondary: #2a2a2a;
+    --border: #333333;
+    --text: #e5e5e7;
+    --text-secondary: #8e8e93;
+    --bar-bg: #2a2a2a;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+#app {
+  width: 280px;
+}
+
+.section {
+  padding: 14px 16px;
+}
+
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  font-weight: 500;
+}
+
+/* Usage Bars */
+.usage-bar {
+  margin-top: 10px;
+}
+
+.usage-bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.usage-bar-label {
+  color: var(--text-secondary);
+}
+
+.usage-bar-value {
+  color: var(--text-secondary);
+}
+
+.usage-bar-track {
+  height: 4px;
+  background: var(--bar-bg);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.usage-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.usage-bar-fill.session {
+  background: linear-gradient(90deg, #5b9bd5, #3a7ec9);
+}
+
+.usage-bar-fill.all-models {
+  background: linear-gradient(90deg, #5b9bd5, #3a7ec9);
+}
+
+.usage-bar-fill.sonnet {
+  background: linear-gradient(90deg, #7ab8d4, #3a8ec9);
+}
+
+.usage-bar-reset {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* High usage warning colors */
+.usage-bar-fill.high {
+  background: linear-gradient(90deg, #ff9f0a, #ff6b00) !important;
+}
+
+.usage-bar-fill.critical {
+  background: linear-gradient(90deg, #ff453a, #d63031) !important;
+}
+
+/* Error state */
+.error-msg {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#error-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.retry-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding: 2px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.retry-btn:hover {
+  background: var(--bg-secondary);
+}
+
+/* Footer */
+.footer {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-height: 30px;
+}

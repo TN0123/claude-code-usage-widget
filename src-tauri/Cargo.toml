@@ -1,0 +1,30 @@
+[package]
+name = "claude-code-usage-widget"
+version = "0.1.0"
+edition = "2021"
+description = "A macOS menu bar widget to monitor your Claude Code usage limits"
+license = "MIT"
+
+[lib]
+name = "claude_code_usage_widget_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-positioner = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync"] }
+reqwest = { version = "0.12", features = ["json"] }
+dirs = "6"
+chrono = "0.4"
+rusqlite = { version = "0.33", features = ["bundled"] }
+aes = "0.8"
+cbc = "0.1"
+pbkdf2 = "0.12"
+sha1 = "0.10"
+hmac = "0.12"
+tauri-nspanel = { git = "https://github.com/ahkohd/tauri-nspanel", branch = "v2.1" }
